@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — GranTickets Paris</title>
+  <meta name="description" content="Secure checkout — pick your date and time, add your travellers and confirm your Paris experience instantly." />
+  <link rel="icon" href="assets/images/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-info">
+        <span>✆ +1 217 64 56 649</span>
+        <span>✉ sales@granticketsparis.com</span>
+      </div>
+      <div class="topbar-meta">
+        <span>Secure payment</span>
+        <span class="sep">|</span>
+        <span>Instant confirmation</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo-link"><img src="assets/images/logo.png" alt="GranTickets Paris" /></a>
+      <button class="mobile-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="eiffel-tower.html">Eiffel Tower</a>
+        <a href="louvre-museum.html">Louvre Museum</a>
+        <a href="seine-cruise.html">Seine River Cruise</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-meta">
+        <div class="lang">🇬🇧 EN</div>
+        <div class="currency">€ EUR</div>
+        <span class="icon-search">🔍</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image:url('assets/images/hero/hero-main.webp'); min-height:200px;">
+    <div class="container">
+      <div class="crumb">Secure checkout</div>
+      <h1>Checkout</h1>
+    </div>
+  </section>
+
+  <main class="container">
+    <form id="checkoutForm" class="checkout-wrap">
+      <!-- LEFT: form steps -->
+      <div>
+        <!-- Date & Time -->
+        <div class="checkout-block">
+          <h2>1 · Select date and time</h2>
+          <div class="fields-row">
+            <div>
+              <div class="field"><label>Date <span class="req">*</span></label></div>
+              <div id="calendar" class="calendar"></div>
+            </div>
+            <div>
+              <div class="field"><label>Time slot <span class="req">*</span></label></div>
+              <div id="timeHost" class="time-grid"></div>
+              <p class="muted" style="margin-top:10px;font-size:13px">All times are local Paris time. Cut-off is 2 hours before the slot.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guests -->
+        <div class="checkout-block">
+          <h2>2 · Guests</h2>
+          <div id="guestsHost" class="guests-list"></div>
+        </div>
+
+        <!-- Contact details -->
+        <div class="checkout-block">
+          <h2>3 · Enter guest details</h2>
+          <div class="fields-row">
+            <div class="field">
+              <label>Full name <span class="req">*</span></label>
+              <input id="fullname" type="text" required>
+            </div>
+            <div class="field">
+              <label>E-mail <span class="req">*</span></label>
+              <input id="email" type="email" required>
+            </div>
+          </div>
+          <div class="fields-row">
+            <div class="field">
+              <label>Phone number <span class="req">*</span></label>
+              <div style="display:flex;gap:8px">
+                <select style="max-width:120px;padding:12px 10px;border-radius:8px;border:1px solid var(--border)">
+                  <option>🇫🇷 +33</option>
+                  <option>🇬🇧 +44</option>
+                  <option>🇺🇸 +1</option>
+                  <option>🇪🇸 +34</option>
+                  <option>🇩🇪 +49</option>
+                </select>
+                <input id="phone" type="tel" required>
+              </div>
+            </div>
+            <div class="field">
+              <label>Confirm e-mail <span class="req">*</span></label>
+              <input id="email2" type="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Special requests (optional)</label>
+            <textarea rows="3" placeholder="e.g. accessibility needs, dietary preferences..."></textarea>
+          </div>
+        </div>
+
+        <!-- Payment placeholder -->
+        <div class="checkout-block">
+          <h2>4 · Payment</h2>
+          <p class="muted">In this demo, payments are simulated. You will receive an email confirmation right after submitting the form.</p>
+          <div class="fields-row">
+            <div class="field">
+              <label>Card number</label>
+              <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+            <div class="field">
+              <label>Cardholder</label>
+              <input type="text" placeholder="As written on the card">
+            </div>
+          </div>
+          <div class="fields-row">
+            <div class="field"><label>Expiry</label><input type="text" placeholder="MM / YY"></div>
+            <div class="field"><label>CVC</label><input type="text" placeholder="123" maxlength="4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: summary card -->
+      <aside>
+        <div class="summary-card">
+          <div class="head">
+            <img id="sumImg" src="" alt="">
+            <h3 id="sumTitle">Tour</h3>
+          </div>
+          <div class="meta">
+            <div>📅 <strong id="sumDate">—</strong></div>
+            <div>🕒 <strong id="sumTime">Choose…</strong></div>
+            <div>👥 <strong id="sumGuests">0 guests</strong></div>
+            <div id="sumRating" class="mt-1 muted"></div>
+          </div>
+          <div class="total">
+            <span>Total Payable</span>
+            <strong id="sumTotal">€ 0.00</strong>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-success btn-block btn-lg">Confirm &amp; Pay</button>
+          </div>
+          <div class="small">
+            By clicking <em>Confirm &amp; pay</em> you agree to our <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.
+          </div>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <section class="section section--soft" style="margin-top:40px">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-item"><div class="icon">🔒</div><div class="num">SECURE</div><div class="label">256-bit encrypted payments</div></div>
+        <div class="why-item"><div class="icon">🎟️</div><div class="num">FREE</div><div class="label">cancellation in 24 hours</div></div>
+        <div class="why-item"><div class="icon">📧</div><div class="num">INSTANT</div><div class="label">email confirmation</div></div>
+        <div class="why-item"><div class="icon">⭐</div><div class="num">4.8</div><div class="label">average customer rating</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img class="foot-logo" src="assets/images/logo.png" alt="GranTickets Paris">
+          <p>GranTickets Paris is an independent provider of tourism services and is not affiliated with, endorsed by, or connected to the Louvre Museum or any of its official governing bodies.</p>
+          <div class="foot-social"><a href="#">f</a><a href="#">◐</a><a href="#">x</a></div>
+        </div>
+        <div><h4>About</h4><ul><li><a href="#">Adventure Blog</a></li><li><a href="#">Become a Partner</a></li><li><a href="#">Sitemap</a></li></ul></div>
+        <div><h4>Contact us</h4><ul><li>+1 217 64 56 649</li><li>sales@granticketsparis.com</li><li><a href="contact.html">Contact us</a></li></ul></div>
+        <div><h4>Top experiences</h4><ul><li><a href="eiffel-tower.html">Eiffel Tower Tickets</a></li><li><a href="louvre-museum.html">Louvre Museum Tickets</a></li><li><a href="seine-cruise.html">Seine River Cruises</a></li></ul></div>
+      </div>
+      <div class="foot-bottom">
+        <div><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Refund Policy</a></div>
+        <div>© 2026 GranTickets Paris. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/tours.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>
